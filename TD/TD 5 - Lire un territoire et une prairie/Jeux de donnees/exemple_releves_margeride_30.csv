@@ -1,0 +1,31 @@
+id_releve,type_milieu,x_l93,y_l93,altitude_m,pente_pct,hauteur_herbe_cm,taux_couvert_sol_pct,nb_especes_20m2
+MAR-R001,zone humide / tourbière,724350.2,6409213.0,874,6.4,21.4,97.1,38
+MAR-R002,zone humide / tourbière,729738.7,6396287.0,1173,13.8,32.4,83.8,28
+MAR-R003,culture fourragère,746682.0,6403616.2,1091,3.5,15.5,98.5,22
+MAR-R004,prairie temporaire,747172.7,6403156.4,1022,9.2,25.6,92.7,12
+MAR-R005,prairie permanente,731961.4,6376043.9,674,14.0,14.5,92.8,32
+MAR-R006,prairie permanente,735638.9,6392061.9,1080,8.9,16.5,97.4,34
+MAR-R007,prairie permanente,743826.9,6399060.3,964,1.0,11.0,100.0,21
+MAR-R008,prairie permanente,744107.1,6387616.7,828,11.4,7.8,95.6,37
+MAR-R009,pâturage sous pins,723095.7,6381488.5,749,12.2,8.8,90.4,28
+MAR-R010,prairie permanente,721717.7,6385227.3,905,8.2,12.5,93.9,39
+MAR-R011,prairie temporaire,733344.5,6402946.9,1027,11.5,17.6,89.6,16
+MAR-R013,culture fourragère,714706.0,6391521.6,836,1.0,10.9,100.0,22
+MAR-R014,prairie permanente,719042.7,6390065.0,954,7.1,24.6,97.5,43
+MAR-R015,pâturage sous pins,727887.2,6382242.0,640,12.1,11.2,82.9,34
+MAR-R016,culture fourragère,745705.1,6402136.9,1097,4.0,25.1,96.5,32
+MAR-R017,prairie temporaire,734800.0,6401199.7,1145,10.1,16.7,89.1,26
+MAR-R018,zone humide / tourbière,729183.5,6403997.1,1058,8.2,22.9,96.1,33
+MAR-R019,culture fourragère,749638.6,6393659.5,1205,5.2,22.0,100.0,40
+MAR-R020,zone humide / tourbière,745169.9,6404028.4,1095,2.0,25.9,100.0,41
+MAR-R021,zone humide / tourbière,746248.3,6393100.1,1178,8.1,23.6,96.4,33
+MAR-R022,prairie temporaire,738358.3,6386977.0,903,4.5,21.2,93.4,14
+MAR-R023,prairie permanente,728730.5,6383392.3,841,6.4,17.3,98.3,35
+MAR-R024,prairie permanente,736145.2,6402701.5,1066,5.9,13.4,96.8,24
+MAR-R025,culture fourragère,735566.7,6396136.6,1125,2.6,30.0,100.0,35
+MAR-R026,zone humide / tourbière,725619.0,6391664.8,968,6.8,13.9,88.0,16
+MAR-R027,pâturage sous pins,740214.4,6403944.9,1076,4.3,23.4,89.9,22
+MAR-R028,zone humide / tourbière,734219.2,6396664.3,927,9.2,21.6,89.9,35
+MAR-R029,pâturage sous pins,746403.6,6404306.7,952,5.1,22.0,89.0,16
+MAR-R030,prairie permanente,729078.7,6397341.3,1152,13.9,23.4,87.7,35
+MAR-R031,prairie temporaire,726556.4,6403410.8,953,12.5,9.3,92.1,21

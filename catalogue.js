@@ -50,7 +50,7 @@
     card.dataset.h = list(meta.themes).join(' ');
     var chips = el('div', null, 'chips');
     list(meta.filieres).concat(list(meta.themes)).forEach(function (k) { chips.appendChild(el('span', LABELS[k] || k, 'chip')); });
-    if (meta.duree) card.appendChild(el('span', 'Durée : ' + meta.duree, 'st'));
+    if (meta.duree) card.appendChild(el('span', (meta.statut ? meta.statut + ' · ' : '') + meta.duree, 'st'));
     card.appendChild(el('h3', meta.titre || name));
     if (chips.childNodes.length) card.appendChild(chips);
     if (meta.description) card.appendChild(el('p', meta.description));
@@ -59,6 +59,8 @@
     var pdf = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.pdf$/i.test(f); })[0];
     if (pdf) { var a = el('a', 'Consigne (PDF)', 'pdf'); a.href = enc(pdf); a.target = '_blank'; a.rel = 'noopener'; card.appendChild(a); }
     else card.appendChild(el('p', 'Consigne PDF non trouvée (nom attendu : 01.….pdf).', 'meta'));
+    var docx = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.docx$/i.test(f); })[0];
+    if (docx) { var w = el('a', 'Consigne (Word)', 'pdf'); w.href = enc(docx); w.style.marginLeft = '12px'; card.appendChild(w); }
     var data = files.filter(function (p) { return /^jeux de donn[eé]es?\//i.test(p.slice(pre.length).normalize('NFC')); });
     if (data.length) {
       var d = el('details'); d.appendChild(el('summary', 'Jeux de données (' + data.length + ' fichiers)'));

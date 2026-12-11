@@ -1,0 +1,5 @@
+id_exploit,scenario,levier,niveau_ESR,variation_charge_pct,gain_autonomie_pts,justification_ou_source,contrainte_travail,contrainte_cout,risque
+,Situation actuelle,,,0,0,,,,
+,S1,Réduire le chargement,,,,hypothèse à justifier,,,
+,S2,Gagner en autonomie fourragère,,,,hypothèse à justifier,,,
+,S3,Combinaison S1 + S2,,,,hypothèse à justifier,,,
