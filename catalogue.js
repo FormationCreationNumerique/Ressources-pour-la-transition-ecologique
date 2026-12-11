@@ -2,12 +2,75 @@
   var box = document.getElementById('catalogue');
   var owner = location.hostname.split('.')[0];
   var repo = location.pathname.split('/')[1];
+  var LABELS = { gpn: 'BTS GPN', acs: "BTS ACS'Agri", bac: 'Bac pro', agro: 'Agropastoralisme', clim: 'Transitions climatiques', sig: 'SIG et numérique' };
+  var state = { f: 'all', h: 'all' };
   var enc = function (p) { return p.split('/').map(encodeURIComponent).join('/'); };
   function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  function list(s) { return (s || '').toLowerCase().split(/[,;\s]+/).filter(Boolean); }
+
+  // Lit l'en-tête "---  clé: valeur  ---" d'un README.md
+  function parseMeta(txt) {
+    var m = txt.replace(/^﻿/, '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---/), meta = {};
+    if (!m) return meta;
+    m[1].split(/\r?\n/).forEach(function (l) {
+      var i = l.indexOf(':'); if (i < 1) return;
+      meta[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim();
+    });
+    return meta;
+  }
+
+  function applyFilters() {
+    var n = 0;
+    box.querySelectorAll('article').forEach(function (c) {
+      var okf = state.f === 'all' || c.dataset.f.split(' ').indexOf(state.f) > -1;
+      var okh = state.h === 'all' || c.dataset.h.split(' ').indexOf(state.h) > -1;
+      c.hidden = !(okf && okh); if (!c.hidden) n++;
+    });
+    var none = document.getElementById('aucun');
+    if (none) none.hidden = n > 0;
+  }
+  document.querySelectorAll('.filters').forEach(function (g) {
+    g.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        state[g.dataset.k] = b.dataset.v; applyFilters();
+      });
+    });
+  });
+
   function fail() {
     box.innerHTML = '';
     box.appendChild(el('p', "Liste indisponible (limite de l'API GitHub ou aperçu local). Réessayez dans quelques minutes.", 'mut'));
   }
+
+  function buildCard(name, files, meta) {
+    var pre = 'TD/' + name + '/';
+    var card = el('article', null, 'card');
+    card.dataset.f = list(meta.filieres).join(' ');
+    card.dataset.h = list(meta.themes).join(' ');
+    var chips = el('div', null, 'chips');
+    list(meta.filieres).concat(list(meta.themes)).forEach(function (k) { chips.appendChild(el('span', LABELS[k] || k, 'chip')); });
+    if (meta.duree) card.appendChild(el('span', 'Durée : ' + meta.duree, 'st'));
+    card.appendChild(el('h3', meta.titre || name));
+    if (chips.childNodes.length) card.appendChild(chips);
+    if (meta.description) card.appendChild(el('p', meta.description));
+    if (meta.epa3) card.appendChild(el('p', 'EPA3 : ' + meta.epa3, 'meta'));
+    if (!meta.duree && !meta.epa3) card.appendChild(el('p', 'Fiche descriptive manquante : ajouter un README.md dans le dossier du TD.', 'meta'));
+    var pdf = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.pdf$/i.test(f); })[0];
+    if (pdf) { var a = el('a', 'Consigne (PDF)', 'pdf'); a.href = enc(pdf); a.target = '_blank'; a.rel = 'noopener'; card.appendChild(a); }
+    else card.appendChild(el('p', 'Consigne PDF non trouvée (nom attendu : 01.….pdf).', 'meta'));
+    var data = files.filter(function (p) { return /^jeux de donn[eé]es?\//i.test(p.slice(pre.length).normalize('NFC')); });
+    if (data.length) {
+      var d = el('details'); d.appendChild(el('summary', 'Jeux de données (' + data.length + ' fichiers)'));
+      var ul = el('ul');
+      data.forEach(function (p) {
+        var li = el('li'), a2 = el('a', p.slice(pre.length).replace(/^[^/]+\//, '')); a2.href = enc(p); li.appendChild(a2); ul.appendChild(li);
+      });
+      d.appendChild(ul); card.appendChild(d);
+    }
+    return card;
+  }
+
   fetch('https://api.github.com/repos/' + owner + '/' + repo + '/git/trees/main?recursive=1')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (t) {
@@ -21,23 +84,15 @@
       var names = Object.keys(tds).sort(function (a, b) { return a.localeCompare(b, 'fr', { numeric: true }); });
       box.innerHTML = '';
       if (!names.length) { box.appendChild(el('p', 'Aucun TD publié pour le moment.', 'mut')); return; }
-      names.forEach(function (name) {
-        var pre = 'TD/' + name + '/', files = tds[name];
-        var card = el('article', null, 'card');
-        card.appendChild(el('h3', name));
-        var pdf = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.pdf$/i.test(f); })[0];
-        if (pdf) { var a = el('a', 'Consigne (PDF)', 'pdf'); a.href = enc(pdf); a.target = '_blank'; card.appendChild(a); }
-        else { card.appendChild(el('p', 'Consigne PDF non trouvée (nom attendu : 01.….pdf).', 'mut')); }
-        var data = files.filter(function (p) { return /^jeux de donn[eé]es?\//i.test(p.slice(pre.length)); });
-        if (data.length) {
-          var d = el('details'); d.appendChild(el('summary', 'Jeux de données (' + data.length + ' fichiers)'));
-          var ul = el('ul');
-          data.forEach(function (p) {
-            var li = el('li'), a2 = el('a', p.slice(pre.length).replace(/^[^/]+\//, '')); a2.href = enc(p); li.appendChild(a2); ul.appendChild(li);
-          });
-          d.appendChild(ul); card.appendChild(d);
-        }
-        box.appendChild(card);
+      return Promise.all(names.map(function (name) {
+        var files = tds[name], pre = 'TD/' + name + '/';
+        var rd = files.filter(function (p) { return p.slice(pre.length).toLowerCase() === 'readme.md'; })[0];
+        var metaP = rd ? fetch(enc(rd)).then(function (r) { return r.ok ? r.text() : ''; }).then(parseMeta).catch(function () { return {}; }) : Promise.resolve({});
+        return metaP.then(function (meta) { return buildCard(name, files, meta); });
+      })).then(function (cards) {
+        cards.forEach(function (c) { box.appendChild(c); });
+        var none = el('p', 'Aucun TD ne correspond à ces filtres.', 'mut'); none.id = 'aucun'; none.hidden = true; box.appendChild(none);
+        applyFilters();
       });
     })
     .catch(fail);
