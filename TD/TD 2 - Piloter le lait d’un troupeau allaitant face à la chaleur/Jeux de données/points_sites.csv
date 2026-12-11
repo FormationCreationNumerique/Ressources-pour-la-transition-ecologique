@@ -1,0 +1,7 @@
+id_point;site;type;latitude;longitude;altitude_m
+MAR-ROBOT;MAR;Robot de traite (bâtiment);44,54;3,355;983
+MAR-METEO;MAR;Station météo;44,53964;3,355756;985
+MAR-CAGE;MAR;Cage de pesée des veaux;44,54045;3,354118;984
+CEV-ROBOT;CEV;Robot de traite (bâtiment);44,315;3,56;546
+CEV-METEO;CEV;Station météo;44,31464;3,560753;548
+CEV-CAGE;CEV;Cage de pesée des veaux;44,31545;3,559121;547

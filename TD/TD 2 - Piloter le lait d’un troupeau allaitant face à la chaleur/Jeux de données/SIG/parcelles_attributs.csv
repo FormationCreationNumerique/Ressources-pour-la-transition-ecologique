@@ -1,0 +1,11 @@
+id_parcelle;site;milieu;altitude_m;pente_pct;couvert_arbore_pct;surface_declaree_ha;point_eau
+MAR-P01;MAR;Prairie permanente de sagne;985;4;0;6,1;oui
+MAR-P02;MAR;Prairie permanente;1010;6;5;6,9;non
+MAR-P03;MAR;Prairie de fauche pâturée en regain;975;3;0;5,3;oui
+MAR-P04;MAR;Lande à genêts;1040;8;10;7,6;oui
+MAR-P05;MAR;Parcours boisé de pins sylvestres;1065;10;35;7,0;non
+CEV-P01;CEV;Châtaigneraie pâturée;560;22;60;4,4;oui
+CEV-P02;CEV;Pelouse sèche;640;12;10;6,4;non
+CEV-P03;CEV;Prairie de fond de vallée;540;3;5;6,1;oui
+CEV-P04;CEV;Parcours à chênes verts;720;25;45;8,4;oui
+CEV-P05;CEV;Lande à genêts et bruyères;790;18;25;7,0;non

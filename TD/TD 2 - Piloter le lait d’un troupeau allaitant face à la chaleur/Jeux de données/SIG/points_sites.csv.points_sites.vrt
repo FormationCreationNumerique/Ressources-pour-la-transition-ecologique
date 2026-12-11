@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OGRVRTDataSource>
+    <OGRVRTLayer name="points_sites-points_sites">
+        <SrcDataSource relativeToVRT="1">points_sites.csv</SrcDataSource>
+        <!--Header=False-->
+        <SrcLayer>points_sites</SrcLayer>
+        <Field name="id_point" src="id_point" type="String"/>
+        <Field name="site" src="site" type="String"/>
+        <Field name="type" src="type" type="String"/>
+        <Field name="altitude_m" src="altitude_m" type="String"/>
+        <GeometryType>wkbPoint</GeometryType>
+        <GeometryField encoding="PointFromColumns" x="longitude" y="latitude"/>
+    </OGRVRTLayer>
+</OGRVRTDataSource>
