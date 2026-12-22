@@ -1,25 +1,57 @@
-# Ressources pour la transition écologique
+# Des TD pour enseigner les transitions, carte et tableur en main
 
-Travaux dirigés pour l'enseignement agricole (BTS GPN, BTS ACS'Agri, bac pro) : diagnostic agroenvironnemental, agropastoralisme, tableur et SIG.
+Que devient une ferme des Causses quand l'été ne donne pas d'herbe ? Quelles communes de Margeride regarder en premier ? Où poser ses quadrats avant de partir sur le terrain ?
 
-Site : https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/
+Je suis enseignant TIM en lycée agricole, en Lozère. Je conçois ces travaux dirigés pour que les étudiants répondent à ce genre de questions avec QGIS, un tableur et un peu de bon sens, puis défendent leur réponse devant les autres.
 
-## Organisation
+**[Voir les TD sur le site](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/)** : on y trie par filière et par thème.
 
-- `TD/` : un dossier par TD, avec la consigne en PDF, les données et un `README.md`
-- `index.html`, `style.css`, `catalogue.js` : le site, qui lit le dossier `TD/`
+## Par où commencer ?
 
-## Ajouter un TD
+| La question posée aux étudiants | Pour qui | Durée | Avec quoi |
+|---|---|---|---|
+| **TD 1.** [Quelles communes sont les plus vulnérables, et pourquoi ?](<TD/TD 1 - Diagnostic agroenvironnemental et vulnerabilites sous QGIS>) | BTS GPN, ACS'Agri | 2 × 3 h | QGIS, tableur |
+| **TD 2.** [Que perd un troupeau laitier au robot quand il fait trop chaud ?](<TD/TD 2 - Piloter un troupeau laitier au robot face a la chaleur>) | BTS ACS'Agri | 3 × 2 h | Tableur, QGIS, R ou Power BI en option |
+| **TD 3.** [Comment suivre une prairie pâturée ?](<TD/TD 3 - Suivi milieu pature>) | BTS GPN | 3 h | Tableur ou R, carte |
+| **TD 4.** [Qu'est-ce qui fragilise un élevage, et que peut-on changer ?](<TD/TD 4 - Sensibilite systeme elevage scenarios>) | BTS ACS'Agri | 3 h | Tableur ou Power BI |
+| **TD 5.** [Que raconte une prairie sur son territoire ?](<TD/TD 5 - Lire un territoire et une prairie>) | Bac pro | 2 × 2 h | Géoportail, QGIS, sortie sur l'exploitation |
+| **TD 6.** [600 brebis, un été sec, du foin qui manque : que fait-on ?](<TD/TD 6 - Une ferme des Causses face a un ete sec>) | BTS ACS'Agri, GPN | 2 × 2 h | QGIS, tableur |
+| **TD 7.** [Où poser ses quadrats, et comment le justifier ?](<TD/TD 7 - Preparer un echantillonnage botanique>) | BTS GPN | 2 h | QGIS |
+
+Les TD 3, 4 et 5 sont des fiches de cadrage : la trame est là, à vous de l'adapter à votre classe.
+
+## Les utiliser en classe
+
+Dans le dossier `TD`, chaque sujet a sa consigne en PDF et ses données. Pour tout récupérer d'un coup : bouton vert **Code**, puis **Download ZIP**.
+
+Changez le territoire, coupez une étape, ajoutez vos propres relevés : c'est fait pour ça.
+
+**Et les corrigés ?** Vos étudiants savent aussi chercher sur internet, donc ils ne sont pas ici. Si vous enseignez, cliquez sur « Demander le corrigé » sur la fiche du TD, [sur le site](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/#td). Il en existe un pour les TD 1, 2, 6 et 7.
+
+## Vrai ou simulé ?
+
+- **TD 1 à 5 :** les chiffres sont simulés, même quand les communes portent leur vrai nom. N'en tirez aucune conclusion sur Fontans ou Barjac.
+- **TD 6 :** la ferme vient d'un cas type publié et la carte, du registre parcellaire 2024. La sécheresse est une hypothèse.
+- **TD 7 :** les parcelles sont réelles.
+
+## Vous voyez une erreur ?
+
+Dites-le-moi, surtout si vous êtes zootechnicien, agronome ou botaniste. Mon métier, c'est l'informatique et les données : plusieurs de ces TD n'ont pas encore été relus par un spécialiste. Vous pouvez ouvrir une [*issue*](https://github.com/FormationCreationNumerique/Ressources-pour-la-transition-ecologique/issues) sur cette page.
+
+## Réutiliser
+
+Contenus sous licence [CC BY-SA 4.0](LICENSE) : vous pouvez les reprendre et les modifier en citant l'auteur, et en partageant votre version sous la même licence.
+
+Frédéric Mirman
+
+<details>
+<summary>Mémo : ajouter un TD au site</summary>
 
 1. Créer un dossier dans `TD/`.
-2. Y mettre la consigne, avec un nom qui commence par `01.` et finit par `.pdf`.
-3. Ajouter un `README.md` qui commence par `duree`, `filieres` (gpn, acs, bac), `themes` (agro, clim, sig), `epa3` et `description`, comme dans les autres TD.
-4. Les fichiers Word et tous les fichiers dont le nom contient `corrige` restent sur l'ordinateur : le fichier `.gitignore` les écarte du dépôt.
+2. Y mettre la consigne, avec un nom qui commence par `01.` et finit par `.pdf`, et les données dans `Jeux de donnees/`.
+3. Copier le `README.md` d'un autre TD et changer l'en-tête : `titre`, `duree`, `filieres` (gpn, acs, bac), `themes` (agro, clim, sig), `epa3`, `description`.
+4. S'il existe un corrigé, ajouter la ligne `corrige: oui` : la fiche affiche alors le bouton de demande.
 
-## Données
+Les fichiers Word et ceux dont le nom contient `corrige` restent sur l'ordinateur, grâce au fichier `.gitignore`.
 
-Dans les TD 1 à 5, les limites des communes sont réelles et les indicateurs sont simulés. Les références du TD 6 sont citées dans sa consigne. Le TD 7 utilise de vraies parcelles du RPG 2024.
-
-## Licence
-
-CC BY-SA 4.0. Auteur : Frédéric Mirman.
+</details>

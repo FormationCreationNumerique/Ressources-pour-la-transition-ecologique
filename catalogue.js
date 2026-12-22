@@ -43,6 +43,27 @@
     box.appendChild(el('p', "Liste indisponible (limite de l'API GitHub ou aperçu local). Réessayez dans quelques minutes.", 'mut'));
   }
 
+  // Bouton « Demander le corrigé ». L'adresse n'est écrite en clair nulle part :
+  // elle est recomposée seulement quand un visiteur clique, pour limiter le spam.
+  var A = [121, 118, 122, 101, 126, 122, 57, 116, 126, 101, 114, 115, 114, 101, 113], B = [101, 113, 57, 126, 101, 112, 118, 116, 98, 115, 114];
+  function lire(t) { return t.slice().reverse().map(function (n) { return String.fromCharCode(n ^ 23); }).join(''); }
+  function corrige(titre) {
+    var zone = el('div', null, 'corrige');
+    zone.appendChild(el('p', 'Corrigé disponible sur demande pour les enseignants.', 'meta'));
+    var bt = el('button', 'Demander le corrigé'); bt.type = 'button';
+    var rep = el('p', null, 'meta'); rep.setAttribute('aria-live', 'polite');
+    zone.appendChild(bt); zone.appendChild(rep);
+    bt.addEventListener('click', function (ev) {
+      if (!ev.isTrusted) return;
+      var adr = lire(A) + String.fromCharCode(64) + lire(B);
+      var corps = ['Bonjour,', '', 'Je souhaite recevoir le corrigé du TD « ' + titre + ' ».', '', 'Nom :', 'Établissement :', 'Matière enseignée :', 'Classe concernée :', '', 'Merci,'].join('\r\n');
+      rep.textContent = "Si votre messagerie ne s'ouvre pas, écrivez depuis votre adresse professionnelle à : ";
+      rep.appendChild(el('strong', adr));
+      location.href = 'mailto:' + adr + '?subject=' + encodeURIComponent('Demande de corrigé : ' + titre) + '&body=' + encodeURIComponent(corps);
+    });
+    return zone;
+  }
+
   function buildCard(name, files, meta) {
     var pre = 'TD/' + name + '/';
     var card = el('article', null, 'card');
@@ -61,6 +82,7 @@
     else card.appendChild(el('p', 'Consigne PDF non trouvée (nom attendu : 01.….pdf).', 'meta'));
     var docx = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.docx$/i.test(f); })[0];
     if (docx) { var w = el('a', 'Consigne (Word)', 'pdf'); w.href = enc(docx); w.style.marginLeft = '12px'; card.appendChild(w); }
+    if (/^oui$/i.test(meta.corrige || '')) card.appendChild(corrige(meta.titre || name));
     var data = files.filter(function (p) { return /^jeux de donn[eé]es?\//i.test(p.slice(pre.length).normalize('NFC')); });
     if (data.length) {
       var d = el('details'); d.appendChild(el('summary', 'Jeux de données (' + data.length + ' fichiers)'));

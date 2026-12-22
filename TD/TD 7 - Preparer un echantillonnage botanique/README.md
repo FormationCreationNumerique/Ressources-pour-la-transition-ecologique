@@ -4,6 +4,7 @@ duree: 1 séance de 2 h
 filieres: gpn
 themes: sig
 epa3: axe 1
+corrige: oui
 description: Deux secteurs près de Florac, des quadrats de 1 m² et deux plans à comparer sous QGIS avant d'aller sur le terrain. Pas encore relu par un enseignant de biologie-écologie.
 ---
 # TD 7 - Préparer un échantillonnage botanique

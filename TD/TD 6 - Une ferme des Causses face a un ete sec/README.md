@@ -4,6 +4,7 @@ duree: 2 séances de 2 h
 filieres: acs, gpn
 themes: agro, clim, sig
 epa3: axe 1
+corrige: oui
 description: 600 brebis, 320 ha de parcours et du foin qui manque. Carte du causse Méjean sous QGIS, bilan fourrager au tableur, choix défendu à l'oral. Pas encore relu par un zootechnicien.
 ---
 # TD 6 - Une ferme des Causses face à un été sec
