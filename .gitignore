@@ -1,0 +1,7 @@
+# Fichiers Word : ils restent sur l'ordinateur, ils ne partent pas en ligne
+*.[Dd][Oo][Cc]
+*.[Dd][Oo][Cc][XxMm]
+~$*
+
+# Corrigés, quel que soit le format
+*[Cc][Oo][Rr][Rr][Ii][Gg]*

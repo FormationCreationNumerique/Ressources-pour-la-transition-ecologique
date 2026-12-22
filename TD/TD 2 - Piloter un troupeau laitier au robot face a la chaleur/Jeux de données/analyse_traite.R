@@ -1,12 +1,12 @@
-# TD EPA3 - Traite robotisée en troupeau allaitant (Margeride / Cévennes)
+# TD 2 - Troupeau laitier au robot de traite face à la chaleur (Margeride / Cévennes)
 # Lancer le script depuis le dossier qui contient les fichiers csv :
 # Session > Set Working Directory > To Source File Location
 
-lire <- function(f) read.csv2(f, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+lire <- function(f) read.csv2(f, stringsAsFactors = FALSE, encoding = "UTF-8")
 traite <- lire("traite_robot.csv")
 vaches <- lire("vaches.csv")
 meteo  <- lire("meteo.csv")
-pesees <- lire("pesees_veaux.csv")
+controle <- lire("controle_lait.csv")
 
 ## 1. Mise en conformité ------------------------------------------------
 vers_num <- function(x) as.numeric(gsub(",", ".", as.character(x)))
@@ -22,7 +22,7 @@ traite <- traite[!duplicated(traite[, c("id_vache", "date")]), ]
 cat("Lignes après suppression des doublons :", nrow(traite), "\n")
 
 # seuils à justifier avec le collègue de zootechnie
-traite$lait_kg[!is.na(traite$lait_kg) & (traite$lait_kg < 0 | traite$lait_kg > 25)] <- NA
+traite$lait_kg[!is.na(traite$lait_kg) & (traite$lait_kg < 0 | traite$lait_kg > 60)] <- NA
 traite$rumination_min[traite$rumination_min == 0] <- NA
 
 ## 2. Indice température-humidité (THI) --------------------------------
@@ -56,3 +56,10 @@ dev.off()
 alerte <- tout[!is.na(tout$conductivite_mscm) & tout$conductivite_mscm > 6,
                c("id_vache", "date", "conductivite_mscm", "lait_kg")]
 print(alerte[order(alerte$id_vache, alerte$date), ])
+
+## 6. Lait, taux butyreux et stade de lactation --------------------------
+vaches$jours_en_lait <- as.numeric(as.Date("2026-07-01") - as.Date(vaches$date_velage))
+lait_vache <- aggregate(lait_kg ~ id_vache, data = tout, FUN = mean)
+tb_vache <- aggregate(tb_g_kg ~ id_vache, data = controle, FUN = mean)
+bilan <- merge(merge(lait_vache, tb_vache), vaches[, c("id_vache", "jours_en_lait")])
+print(round(cor(bilan[, -1]), 2))

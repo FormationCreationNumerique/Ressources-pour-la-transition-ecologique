@@ -1,17 +1,25 @@
-# ressources-pedagogiques-transitions
-Ressources pédagogiques (TD, fiches, jeux de données) sur les transitions climatique et environnementale, pour l'enseignement agricole.
+# Ressources pour la transition écologique
 
-## Structure
-- `index.html`, `style.css`, `filtres.js` : accueil avec filtres par filière et thème
-- `donnees/` : jeux de données fictifs
-- `offres/` : une page par candidature ou projet (`offres/<lieu>-<poste>-<annee>.html`)
-- `.nojekyll` : à conserver (désactive Jekyll)
+Travaux dirigés pour l'enseignement agricole (BTS GPN, BTS ACS'Agri, bac pro) : diagnostic agroenvironnemental, agropastoralisme, tableur et SIG.
 
-## Ajouter une offre
-Copier `offres/florac-aet-2026.html`, l'adapter, puis l'ajouter dans le paragraphe « À propos » de l'accueil.
+Site : https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/
 
-## Mise en ligne
-Settings > Pages > Deploy from a branch > `main` / root.
+## Organisation
 
-## À compléter
-Nom, contact, licence, dates, liens vers les offres.
+- `TD/` : un dossier par TD, avec la consigne en PDF, les données et un `README.md`
+- `index.html`, `style.css`, `catalogue.js` : le site, qui lit le dossier `TD/`
+
+## Ajouter un TD
+
+1. Créer un dossier dans `TD/`.
+2. Y mettre la consigne, avec un nom qui commence par `01.` et finit par `.pdf`.
+3. Ajouter un `README.md` qui commence par `duree`, `filieres` (gpn, acs, bac), `themes` (agro, clim, sig), `epa3` et `description`, comme dans les autres TD.
+4. Les fichiers Word et tous les fichiers dont le nom contient `corrige` restent sur l'ordinateur : le fichier `.gitignore` les écarte du dépôt.
+
+## Données
+
+Dans les TD 1 à 5, les limites des communes sont réelles et les indicateurs sont simulés. Les références du TD 6 sont citées dans sa consigne. Le TD 7 utilise de vraies parcelles du RPG 2024.
+
+## Licence
+
+CC BY-SA 4.0. Auteur : Frédéric Mirman.
