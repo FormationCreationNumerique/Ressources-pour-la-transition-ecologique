@@ -44,7 +44,7 @@ Contenus sous licence [CC BY-SA 4.0](LICENSE) : vous pouvez les reprendre et les
 
 Les données venues d'ailleurs gardent leur propre licence : parcelles du RPG 2024 (IGN et ASP), limites des communes (IGN), cas type ovin (Inosys Réseaux d'élevage). Citez aussi ces sources si vous les reprenez.
 
-Frédéric Mirman
+Frédéric Mirman, à retrouver sur [LinkedIn](https://www.linkedin.com/in/fr%C3%A9d%C3%A9ric-m-8548a6418/) et sur [GitHub](https://github.com/FormationCreationNumerique)
 
 <details>
 <summary>Mémo : ajouter un TD au site</summary>
