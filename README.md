@@ -42,6 +42,8 @@ Dites-le-moi, surtout si vous êtes zootechnicien, agronome ou botaniste. Mon m�
 
 Contenus sous licence [CC BY-SA 4.0](LICENSE) : vous pouvez les reprendre et les modifier en citant l'auteur, et en partageant votre version sous la même licence.
 
+Les données venues d'ailleurs gardent leur propre licence : parcelles du RPG 2024 (IGN et ASP), limites des communes (IGN), cas type ovin (Inosys Réseaux d'élevage). Citez aussi ces sources si vous les reprenez.
+
 Frédéric Mirman
 
 <details>
