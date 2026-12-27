@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Frédéric Mirman">
+<title>Où poser 6 quadrats ?</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #fbfaf6; color: #1f2a24; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 680px; margin: auto; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 20px 0 6px; }
+  p { margin: 6px 0; }
+  .grille { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; margin: 12px 0 8px; }
+  .case { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 2px; background: #dcdccb; color: #1f2a24; font: inherit; font-size: .8rem; cursor: pointer; }
+  .case:disabled { cursor: default; }
+  .montre .sec { background: #eadda6; }
+  .montre .humide { background: #a8cbb0; }
+  .grille .case.quadrat { background: #c8141e; color: #fff; font-weight: 700; }
+  .montre .sec.quadrat { box-shadow: 0 0 0 4px #eadda6 inset; }
+  .montre .humide.quadrat { box-shadow: 0 0 0 4px #a8cbb0 inset; }
+  .legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85rem; }
+  .legende i { display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -1px; border-radius: 2px; }
+  .message { min-height: 3.1em; padding: 8px 12px; background: #e8f1e6; border-radius: 6px; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .boutons button { font: inherit; font-size: .95rem; padding: 9px 14px; border: 1px solid #2f6b3f; border-radius: 6px; background: #fff; color: #2f6b3f; cursor: pointer; }
+  .boutons button.principal { background: #2f6b3f; color: #fff; }
+  .boutons button:disabled { opacity: .45; cursor: default; }
+  button:focus-visible { outline: 3px solid #1b4f8f; outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { padding: 6px 4px; border-bottom: 1px solid #dfe5dc; text-align: center; }
+  th:first-child { text-align: left; font-weight: 600; }
+  td.rate { background: #f7d9d7; font-weight: 700; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Où poser 6 quadrats ?</h1>
+  <p id="consigne">Cette prairie cache deux milieux : un secteur sec et un secteur humide. Vous ne savez pas où. Choisissez 6 cases.</p>
+
+  <div class="grille" id="grille"></div>
+  <p class="legende" id="legende" hidden>
+    <span><i style="background:#eadda6"></i>secteur sec (39 cases)</span>
+    <span><i style="background:#a8cbb0"></i>secteur humide (21 cases)</span>
+    <span><i style="background:#c8141e"></i>quadrat</span>
+  </p>
+
+  <p class="message" id="message" aria-live="polite">Il reste 6 quadrats à poser.</p>
+
+  <div class="boutons" id="etape1">
+    <button type="button" class="principal" id="voir" disabled>Voir les milieux</button>
+  </div>
+  <div class="boutons" id="etape2" hidden>
+    <button type="button" class="principal" id="hasard">Tirer 6 cases au hasard</button>
+    <button type="button" class="principal" id="stratifie">Tirer avec le plan stratifié</button>
+    <button type="button" id="cent">Comparer sur 100 tirages</button>
+    <button type="button" id="recommencer">Recommencer</button>
+  </div>
+
+  <section id="bilan" hidden>
+    <h2>Sur 100 tirages, combien de quadrats en secteur humide ?</h2>
+    <table>
+      <thead><tr><th scope="col">Quadrats en humide</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+      <tbody id="lignes"></tbody>
+    </table>
+    <p id="conclusion"></p>
+  </section>
+</main>
+
+<script>
+  // La prairie : 60 cases numérotées de 1 à 60, en 6 lignes de 10.
+  // Le secteur humide occupe la droite de la prairie.
+  const TOTAL = 60;
+  const A_POSER = 6;
+  const HUMIDE = [7, 8, 9, 10, 17, 18, 19, 20, 27, 28, 29, 30, 38, 39, 40, 48, 49, 50, 58, 59, 60];
+
+  const toutes = [];
+  for (let n = 1; n <= TOTAL; n++) toutes.push(n);
+  const SEC = toutes.filter(n => !HUMIDE.includes(n));
+
+  const $ = id => document.getElementById(id);
+  let choix = [];
+  let milieuxVisibles = false;
+
+  // Tire "combien" cases différentes dans une liste (tirage sans remise).
+  function tirer(liste, combien) {
+    const reste = liste.slice();
+    const tirees = [];
+    while (tirees.length < combien) {
+      const i = Math.floor(Math.random() * reste.length);
+      tirees.push(reste.splice(i, 1)[0]);
+    }
+    return tirees;
+  }
+
+  // Aléatoire simple : 6 cases parmi les 60.
+  const tirageSimple = () => tirer(toutes, A_POSER);
+
+  // Aléatoire stratifié : selon la surface, 4 cases en sec et 2 en humide.
+  const tirageStratifie = () => tirer(SEC, 4).concat(tirer(HUMIDE, 2));
+
+  const compterHumide = cases => cases.filter(n => HUMIDE.includes(n)).length;
+
+  const pluriel = n => n + (n > 1 ? ' quadrats' : ' quadrat');
+
+  // Dessine la grille une seule fois, puis on change seulement les couleurs.
+  toutes.forEach(n => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = n;
+    b.className = 'case ' + (HUMIDE.includes(n) ? 'humide' : 'sec');
+    b.addEventListener('click', () => cliquer(n));
+    $('grille').appendChild(b);
+  });
+
+  function afficher() {
+    $('grille').classList.toggle('montre', milieuxVisibles);
+    $('legende').hidden = !milieuxVisibles;
+    [...$('grille').children].forEach((b, i) => {
+      const pris = choix.includes(i + 1);
+      b.classList.toggle('quadrat', pris);
+      b.setAttribute('aria-pressed', pris);
+      b.disabled = milieuxVisibles;
+    });
+  }
+
+  function cliquer(n) {
+    if (choix.includes(n)) choix = choix.filter(c => c !== n);
+    else if (choix.length < A_POSER) choix.push(n);
+    const reste = A_POSER - choix.length;
+    $('message').textContent = reste === 0
+      ? 'Vos 6 quadrats sont posés. Regardez maintenant où sont les milieux.'
+      : 'Il reste ' + pluriel(reste) + ' à poser.';
+    $('voir').disabled = reste > 0;
+    afficher();
+  }
+
+  function raconter(nom) {
+    const h = compterHumide(choix);
+    let texte = nom + ' : ' + pluriel(A_POSER - h) + ' en secteur sec, ' + pluriel(h) + ' en secteur humide. ';
+    if (h === 0) texte += 'Le secteur humide est raté : ses plantes ne seront pas dans votre relevé.';
+    else if (h === A_POSER) texte += 'Le secteur sec est raté : ses plantes ne seront pas dans votre relevé.';
+    else if (h === 2) texte += 'Les deux milieux sont vus, à peu près selon leur surface.';
+    else if (h === 1) texte += 'Les deux milieux sont vus, mais un seul quadrat décrit le secteur humide.';
+    else texte += 'Les deux milieux sont vus, mais le secteur humide compte plus que sa surface.';
+    $('message').textContent = texte;
+  }
+
+  $('voir').addEventListener('click', () => {
+    milieuxVisibles = true;
+    $('etape1').hidden = true;
+    $('etape2').hidden = false;
+    $('consigne').textContent = 'Le secteur humide couvre environ un tiers de la prairie. Laissez maintenant l\'ordinateur choisir, plusieurs fois, avec les deux plans.';
+    afficher();
+    raconter('Votre choix');
+  });
+
+  $('hasard').addEventListener('click', () => { choix = tirageSimple(); afficher(); raconter('Au hasard'); });
+  $('stratifie').addEventListener('click', () => { choix = tirageStratifie(); afficher(); raconter('Plan stratifié'); });
+
+  // Refait 100 tirages et compte combien donnent 0, 1, 2... quadrats en humide.
+  function centTirages(plan) {
+    const compte = [0, 0, 0, 0, 0, 0, 0];
+    for (let i = 0; i < 100; i++) compte[compterHumide(plan())]++;
+    return compte;
+  }
+
+  function ligne(nom, compte) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = nom;
+    tr.appendChild(th);
+    compte.forEach((c, i) => {
+      const td = document.createElement('td');
+      td.textContent = c;
+      if (i === 0 && c > 0) td.className = 'rate';
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  $('cent').addEventListener('click', () => {
+    const simple = centTirages(tirageSimple);
+    const strat = centTirages(tirageStratifie);
+    $('lignes').replaceChildren(ligne('Au hasard', simple), ligne('Stratifié', strat));
+    $('conclusion').textContent = 'Au hasard, le secteur humide est raté ' + simple[0] + ' fois sur 100. Avec le plan stratifié, jamais : on y pose toujours 2 quadrats. Mais il fallait connaître les milieux avant de tirer.';
+    $('bilan').hidden = false;
+  });
+
+  $('recommencer').addEventListener('click', () => {
+    choix = [];
+    milieuxVisibles = false;
+    $('etape1').hidden = false;
+    $('etape2').hidden = true;
+    $('bilan').hidden = true;
+    $('voir').disabled = true;
+    $('consigne').textContent = 'Cette prairie cache deux milieux : un secteur sec et un secteur humide. Vous ne savez pas où. Choisissez 6 cases.';
+    $('message').textContent = 'Il reste 6 quadrats à poser.';
+    afficher();
+  });
+
+  afficher();
+</script>
+</body>
+</html>
