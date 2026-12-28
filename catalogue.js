@@ -73,6 +73,13 @@
     return zone;
   }
 
+  // Les PDF affichés sur les fiches, reconnus au début de leur nom.
+  // Ils doivent être à la racine du dossier du TD : un PDF rangé dans un sous-dossier n'est pas affiché.
+  var PDFS = [
+    { lien: 'Cours (PDF)', debut: /^(00\.|\d+ - cours)/i },
+    { lien: 'Consigne (PDF)', debut: /^(01\.|\d+ - td)/i, attendu: '01.….pdf ou 2 - TD ….pdf' }
+  ];
+
   function buildCard(name, files, meta, lien) {
     var pre = 'TD/' + name + '/';
     var card = el('article', null, 'card');
@@ -90,9 +97,11 @@
     if (!meta.duree && !meta.epa3) card.appendChild(el('p', 'Fiche descriptive manquante : ajouter un README.md dans le dossier du TD.', 'meta'));
     var actions = el('p', null, 'actions'); card.appendChild(actions);
     if (lien) { var v = el('a', 'Version interactive', 'bouton'); v.href = lien; if (/^https/.test(lien)) { v.target = '_blank'; v.rel = 'noopener'; } actions.appendChild(v); }
-    var pdf = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.pdf$/i.test(f); })[0];
-    if (pdf) { var a = el('a', 'Consigne (PDF)', 'pdf'); a.href = enc(pdf); a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
-    else card.appendChild(el('p', 'Consigne PDF non trouvée (nom attendu : 01.….pdf).', 'meta'));
+    PDFS.forEach(function (type) {
+      var pdf = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /\.pdf$/i.test(f) && type.debut.test(f); })[0];
+      if (pdf) { var a = el('a', type.lien, 'pdf'); a.href = enc(pdf); a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
+      else if (type.attendu) card.appendChild(el('p', 'Consigne PDF non trouvée (nom attendu : ' + type.attendu + ').', 'meta'));
+    });
     var docx = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.docx$/i.test(f); })[0];
     if (docx) { var w = el('a', 'Consigne (Word)', 'pdf'); w.href = enc(docx); actions.appendChild(w); }
     if (/^oui$/i.test(meta.corrige || '')) card.appendChild(corrige(meta.titre || name));

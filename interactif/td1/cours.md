@@ -1,6 +1,6 @@
 <!--
 author:   Frédéric Mirman
-version:  1.1
+version:  2.0
 date:     28/12/2026
 language: fr
 narrator: French Female
@@ -25,7 +25,7 @@ Près de Florac, deux secteurs de prairie et de parcours couvrent un peu moins d
 
 - [parcelles_rpg.geojson](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie/Jeux%20de%20donnees/parcelles_rpg.geojson) : les parcelles d'origine
 - [parcelles_etude.geojson](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie/Jeux%20de%20donnees/parcelles_etude.geojson) : les secteurs déjà découpés, pour démarrer à l'étape 2
-- [La consigne en PDF](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie/01.consignes%20-%20TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie.pdf), à imprimer
+- [Le TD complet en PDF](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie/2%20-%20TD%20QGIS%20-%20Six%20plans%20d%27echantillonnage.pdf), pour aller plus loin : six plans à construire au lieu de deux
 
 Les huit questions servent à vous entraîner. Elles ne sont pas notées.
 

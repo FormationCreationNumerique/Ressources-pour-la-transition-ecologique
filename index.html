@@ -1,44 +1,120 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ressources pédagogiques – transitions et enseignement agricole</title><link rel="stylesheet" href="style.css"></head><body>
-<header><span class="tag">TD pour l'enseignement agricole</span>
-<h1>Ressources pédagogiques sur les transitions climatique et environnementale</h1>
-<p class="mut">Les travaux dirigés que je conçois pour l'enseignement agricole (BTS GPN et BTS ACS'Agri) : diagnostic agroenvironnemental, agropastoralisme, outils numériques et SIG.</p>
-<nav><a href="#enligne">À faire en ligne</a><a href="#td">Les TD</a><a href="#cadre">Cadre : plan EPA3</a><a href="#apropos">À propos</a></nav></header>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ressources pédagogiques – transitions et enseignement agricole</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== Haut de page ========== -->
+<header>
+  <span class="tag">TD pour l'enseignement agricole</span>
+  <h1>Ressources pédagogiques sur les transitions climatique et environnementale</h1>
+  <p class="mut">Les travaux dirigés que je conçois pour l'enseignement agricole (BTS GPN et BTS ACS'Agri) : diagnostic agroenvironnemental, agropastoralisme, outils numériques et SIG.</p>
+
+  <!-- Chaque lien descend vers la section qui porte le même id -->
+  <nav>
+    <a href="#enligne">À faire en ligne</a>
+    <a href="#td">Les TD</a>
+    <a href="#cadre">Cadre : plan EPA3</a>
+    <a href="#apropos">À propos</a>
+  </nav>
+</header>
+
 <main>
-<section id="enligne"><h2>À faire en ligne</h2>
-<p class="mut">Le TD s'ouvre dans le navigateur avec LiaScript, sans compte à créer. QGIS reste nécessaire pour les manipulations.</p>
-<!-- Pour ajouter un TD en ligne : copier le bloc, de <article> à </article>, puis changer le numéro du TD, l'image et les textes.
-     Le bouton ouvre la page interactif/td1/index.html, qui affiche le cours et le jeu dans le style du site : la copier aussi pour le nouveau TD.
-     Sur la fiche du TD, le bouton « Version interactive » apparaît tout seul si le fichier s'appelle interactif/td3/cours.md (pour le TD 3). -->
-<article class="card enligne">
-	<img src="interactif/td1/images/zone-etude.jpg" alt="Photo aérienne des deux secteurs à étudier, près de Florac">
-	<div>
-		<span class="st">TD 1 · BTS GPN · 2 h</span>
-		<h3>Échantillonner la flore et la faune d'une prairie</h3>
-		<p>Deux plans d'échantillonnage à préparer sous QGIS, étape par étape. Une partie sur la faune : compter les criquets et les sauterelles. Huit questions pour s'entraîner, sans note, et un jeu : six quadrats à placer, au hasard ou par milieu.</p>
-		<p class="actions"><a class="bouton" href="interactif/td1/index.html">Commencer le TD</a>
-		<a href="interactif/td1/index.html#jeu">Ouvrir seulement le jeu</a></p>
-	</div>
-</article>
-</section>
-<section id="td"><h2>Travaux dirigés</h2>
-<p class="mut">Chaque fiche donne accès à la consigne, aux données et, quand elle existe, à la version interactive. Une erreur, une question de zootechnie ou d'agronomie ? Vos corrections sont bienvenues.</p>
-<div class="filters" hidden data-k="f"><span>Filière</span><button data-v="all" aria-pressed="true">Toutes</button><button data-v="gpn" aria-pressed="false">BTS GPN</button><button data-v="acs" aria-pressed="false">BTS ACS'Agri</button><button data-v="bac" aria-pressed="false">Bac pro</button></div>
-<div class="filters" hidden data-k="h"><span>Thème</span><button data-v="all" aria-pressed="true">Tous</button><button data-v="agro" aria-pressed="false">Agropastoralisme</button><button data-v="clim" aria-pressed="false">Transitions climatiques</button><button data-v="sig" aria-pressed="false">SIG et numérique</button></div>
-<div id="catalogue" class="grid"><p class="mut">Chargement…</p></div>
-<p class="note"><strong>Données simulées dans les TD 3 et 4.</strong> Dans le TD 3, le troupeau et ses chiffres sont inventés. Dans le TD 4, les communes portent leur vrai nom et leurs vraies limites, mais les indices, exploitations, relevés et captages sont inventés pour l'exercice : une commune classée « très élevée » ne l'est pas dans la réalité. Le TD 1 utilise de vraies parcelles du RPG. Le TD 2 part de références publiées, citées dans la consigne ; sa sécheresse est une hypothèse de travail.</p></section>
-<section id="cadre">
-	<h2>Cadre : le plan « Enseigner à produire autrement 3 »</h2>
-	<p>Instruction technique DGER/SDRICI/2026-632 du 20/10/2026 : plan 2026-2030, volet « compétences » de la 6<sup>e</sup> mission de l'enseignement agricole.</p>
-	<div class="grid">
-		<div class="card"><h3>Axe 1</h3><p>Compétences des apprenants : expliciter, transmettre, vérifier.</p></div>
-		<div class="card"><h3>Axe 2</h3><p>Exploitations et ateliers comme supports pédagogiques, apprenants acteurs des diagnostics.</p></div>
-		<div class="card"><h3>Axe 3</h3><p>Institutionnalisation : projet d'établissement, indicateurs, valorisation.</p></div>
-	</div>
-</section>
-<section id="apropos"><h2>À propos</h2>
-<p>Enseignant TIM en lycée agricole : <em>Frédéric MIRMAN</em>. Me retrouver sur <a href="https://www.linkedin.com/in/fr%C3%A9d%C3%A9ric-m-8548a6418/">LinkedIn</a> ou voir <a href="https://github.com/FormationCreationNumerique/Ressources-pour-la-transition-ecologique">le dépôt des TD sur GitHub</a>. Contenus sous licence <em>CC BY-SA 4.0 (vous pouvez réutiliser et adapter en me citant, à condition de partager vos versions sous la même licence)</em>. Les données du RPG, les limites des communes et les références citées gardent leur propre licence.</p></section>
+
+  <!-- ========== Le TD mis en avant ========== -->
+  <section id="enligne">
+    <h2>À faire en ligne</h2>
+    <p class="mut">Le TD s'ouvre dans le navigateur avec LiaScript, sans compte à créer. QGIS reste nécessaire pour les manipulations.</p>
+
+    <!-- Pour mettre un autre TD en avant : copier tout le bloc <article>, puis changer l'image, les textes et les deux liens -->
+    <article class="card enligne">
+      <img src="interactif/td1/images/zone-etude.jpg" alt="Photo aérienne des deux secteurs à étudier, près de Florac">
+      <div>
+        <span class="st">TD 1 · BTS GPN · 2 h</span>
+        <h3>Échantillonner la flore et la faune d'une prairie</h3>
+        <p>Deux plans d'échantillonnage à préparer sous QGIS, étape par étape. Une partie sur la faune : compter les criquets et les sauterelles. Huit questions pour s'entraîner, sans note, et un jeu : six quadrats à placer, au hasard ou par milieu.</p>
+        <p class="actions">
+          <a class="bouton" href="interactif/td1/index.html">Commencer le TD</a>
+          <a href="interactif/td1/index.html#jeu">Ouvrir seulement le jeu</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ========== La liste des TD ========== -->
+  <section id="td">
+    <h2>Travaux dirigés</h2>
+    <p class="mut">Chaque fiche donne accès au cours et à la consigne en PDF, aux données et, quand elle existe, à la version interactive. Une erreur, une question de zootechnie ou d'agronomie ? Vos corrections sont bienvenues.</p>
+
+    <!-- Les filtres restent cachés tant qu'il y a moins de 5 TD -->
+    <div class="filters" data-k="f" hidden>
+      <span>Filière</span>
+      <button data-v="all" aria-pressed="true">Toutes</button>
+      <button data-v="gpn" aria-pressed="false">BTS GPN</button>
+      <button data-v="acs" aria-pressed="false">BTS ACS'Agri</button>
+      <button data-v="bac" aria-pressed="false">Bac pro</button>
+    </div>
+    <div class="filters" data-k="h" hidden>
+      <span>Thème</span>
+      <button data-v="all" aria-pressed="true">Tous</button>
+      <button data-v="agro" aria-pressed="false">Agropastoralisme</button>
+      <button data-v="clim" aria-pressed="false">Transitions climatiques</button>
+      <button data-v="sig" aria-pressed="false">SIG et numérique</button>
+    </div>
+
+    <!-- Rien à écrire ici : catalogue.js lit les dossiers TD sur GitHub et crée une fiche pour chacun.
+         Titre, durée et description : dans le README.md du dossier.
+         PDF à la racine du dossier, repérés par le début de leur nom :
+           00.… ou « 1 - Cours … »  donne le lien Cours (PDF)
+           01.… ou « 2 - TD … »     donne le lien Consigne (PDF) -->
+    <div id="catalogue" class="grid">
+      <p class="mut">Chargement…</p>
+    </div>
+
+    <p class="note"><strong>Données simulées dans les TD 3 et 4.</strong> Dans le TD 3, le troupeau et ses chiffres sont inventés. Dans le TD 4, les communes portent leur vrai nom et leurs vraies limites, mais les indices, exploitations, relevés et captages sont inventés pour l'exercice : une commune classée « très élevée » ne l'est pas dans la réalité. Le TD 1 utilise de vraies parcelles du RPG. Le TD 2 part de références publiées, citées dans la consigne ; sa sécheresse est une hypothèse de travail.</p>
+  </section>
+
+  <!-- ========== Le plan EPA3 ========== -->
+  <section id="cadre">
+    <h2>Cadre : le plan « Enseigner à produire autrement 3 »</h2>
+    <p>Instruction technique DGER/SDRICI/2026-632 du 20/10/2026 : plan 2026-2030, volet « compétences » de la 6<sup>e</sup> mission de l'enseignement agricole.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Axe 1</h3>
+        <p>Compétences des apprenants : expliciter, transmettre, vérifier.</p>
+      </div>
+      <div class="card">
+        <h3>Axe 2</h3>
+        <p>Exploitations et ateliers comme supports pédagogiques, apprenants acteurs des diagnostics.</p>
+      </div>
+      <div class="card">
+        <h3>Axe 3</h3>
+        <p>Institutionnalisation : projet d'établissement, indicateurs, valorisation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== À propos ========== -->
+  <section id="apropos">
+    <h2>À propos</h2>
+    <p>
+      Enseignant TIM en lycée agricole : <em>Frédéric MIRMAN</em>.
+      Me retrouver sur <a href="https://www.linkedin.com/in/fr%C3%A9d%C3%A9ric-m-8548a6418/">LinkedIn</a>
+      ou voir <a href="https://github.com/FormationCreationNumerique/Ressources-pour-la-transition-ecologique">le dépôt des TD sur GitHub</a>.
+      Contenus sous licence <em>CC BY-SA 4.0 (vous pouvez réutiliser et adapter en me citant, à condition de partager vos versions sous la même licence)</em>.
+      Les données du RPG, les limites des communes et les références citées gardent leur propre licence.
+    </p>
+  </section>
+
 </main>
+
+<!-- Penser à changer la date à chaque mise à jour -->
 <footer>Mise à jour : <em>2026-12-28</em></footer>
-<script src="catalogue.js"></script></body></html>
+
+<script src="catalogue.js"></script>
+</body>
+</html>
