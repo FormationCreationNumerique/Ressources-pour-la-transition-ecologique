@@ -1,4 +1,4 @@
-# TD 2 - Troupeau laitier au robot de traite face à la chaleur (Margeride / Cévennes)
+# TD 3 - Troupeau laitier au robot de traite face à la chaleur (Margeride / Cévennes)
 # Lancer le script depuis le dossier qui contient les fichiers csv :
 # Session > Set Working Directory > To Source File Location
 

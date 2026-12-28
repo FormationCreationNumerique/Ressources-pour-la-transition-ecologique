@@ -11,8 +11,8 @@ Je suis enseignant TIM en lycée agricole, en Lozère. Je conçois ces travaux d
 | La question posée aux étudiants | Pour qui | Durée | Avec quoi |
 |---|---|---|---|
 | **TD 1.** [Où poser ses quadrats, et comment le justifier ?](<TD/TD 1 - Echantillonner la flore et la faune d une prairie>) | BTS GPN | 2 h | QGIS |
-| **TD 2.** [Que perd un troupeau laitier au robot quand il fait trop chaud ?](<TD/TD 2 - Piloter un troupeau laitier au robot face a la chaleur>) | BTS ACS'Agri | 3 × 2 h | Tableur, QGIS, R ou Power BI en option |
-| **TD 3.** [600 brebis, un été sec, du foin qui manque : que fait-on ?](<TD/TD 3 - Une ferme des Causses face a un ete sec>) | BTS ACS'Agri, GPN | 2 × 2 h | QGIS, tableur |
+| **TD 2.** [600 brebis, un été sec, du foin qui manque : que fait-on ?](<TD/TD 2 - Une ferme des Causses face a un ete sec>) | BTS ACS'Agri, GPN | 2 × 2 h | QGIS, tableur |
+| **TD 3.** [Que perd un troupeau laitier au robot quand il fait trop chaud ?](<TD/TD 3 - Piloter un troupeau laitier au robot face a la chaleur>) | BTS ACS'Agri | 3 × 2 h | Tableur, QGIS, R ou Power BI en option |
 | **TD 4.** [Quelles communes sont les plus vulnérables, et pourquoi ?](<TD/TD 4 - Diagnostic agroenvironnemental et vulnerabilites sous QGIS>) | BTS GPN, ACS'Agri | 2 × 3 h | QGIS, tableur |
 
 ### D'autres TD, encore en chantier
@@ -38,7 +38,7 @@ Changez le territoire, coupez une étape, ajoutez vos propres relevés : c'est f
 ## Vrai ou simulé ?
 
 - **TD 1 :** les parcelles sont réelles.
-- **TD 3 :** la ferme vient d'un cas type publié et la carte, du registre parcellaire 2024. La sécheresse est une hypothèse.
+- **TD 2 :** la ferme vient d'un cas type publié et la carte, du registre parcellaire 2024. La sécheresse est une hypothèse.
 - **Les autres TD :** les chiffres sont simulés, même quand les communes portent leur vrai nom. N'en tirez aucune conclusion sur Fontans ou Barjac.
 
 ## Vous voyez une erreur ?
