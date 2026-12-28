@@ -1,0 +1,9 @@
+/* Couleurs et police de l'accueil, dans les cours LiaScript.
+   Appel dans l'en-tête de cours.md :   link: ../lia.css */
+:root:not(.lia-variant-dark){--color-background:251,250,246;--color-text:31,42,36;--color-border:223,229,220}
+:root,:root[class*=lia-theme]{--color-highlight:47,107,63;--color-highlight-dark:37,86,50;--lia-turquoise:47,107,63;--lia-turquoise-dark:37,86,50;--lia-turquoise-darker:24,58,33;
+  --global-font-family:system-ui,sans-serif;--global-font-headline:system-ui,sans-serif}
+summary,.lia-toc,.lia-btn,.lia-input{font-family:system-ui,sans-serif}
+.lia-btn:not(.lia-btn--transparent):not(.lia-btn--icon){border-radius:99px;padding:.5rem 1.6rem}
+.lia-quiz__input,.lia-code--inline,.lia-slide__content img,.lia-pagination__content{border-radius:8px}
+h1,h2,h3{font-family:system-ui,sans-serif!important}

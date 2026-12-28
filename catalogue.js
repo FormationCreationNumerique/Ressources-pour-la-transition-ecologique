@@ -38,9 +38,11 @@
     });
   });
 
-  // Version interactive : le fichier interactif/td1/cours.md donne un bouton sur la fiche du TD 1
-  function interactif(name, cours) {
+  // Version interactive : le fichier interactif/td1/cours.md donne un bouton sur la fiche du TD 1.
+  // Le bouton ouvre interactif/td1/index.html si cette page existe, sinon le cours directement dans LiaScript.
+  function interactif(name, cours, pages) {
     var n = (name.match(/^TD\s*(\d+)/i) || [])[1];
+    if (n && pages[n]) return enc(pages[n]);
     return n && cours[n] ? 'https://liascript.github.io/course/?' + location.origin + '/' + repo + '/' + enc(cours[n]) : '';
   }
 
@@ -87,7 +89,7 @@
     if (meta.epa3) card.appendChild(el('p', 'EPA3 : ' + meta.epa3, 'meta'));
     if (!meta.duree && !meta.epa3) card.appendChild(el('p', 'Fiche descriptive manquante : ajouter un README.md dans le dossier du TD.', 'meta'));
     var actions = el('p', null, 'actions'); card.appendChild(actions);
-    if (lien) { var v = el('a', 'Version interactive', 'bouton'); v.href = lien; v.target = '_blank'; v.rel = 'noopener'; actions.appendChild(v); }
+    if (lien) { var v = el('a', 'Version interactive', 'bouton'); v.href = lien; if (/^https/.test(lien)) { v.target = '_blank'; v.rel = 'noopener'; } actions.appendChild(v); }
     var pdf = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.pdf$/i.test(f); })[0];
     if (pdf) { var a = el('a', 'Consigne (PDF)', 'pdf'); a.href = enc(pdf); a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
     else card.appendChild(el('p', 'Consigne PDF non trouvée (nom attendu : 01.….pdf).', 'meta'));
@@ -109,9 +111,10 @@
   fetch('https://api.github.com/repos/' + owner + '/' + repo + '/git/trees/main?recursive=1')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (t) {
-      var tds = {}, cours = {};
+      var tds = {}, cours = {}, pages = {};
       t.tree.forEach(function (n) {
         var c = n.path.match(/^interactif\/td(\d+)\/cours\.md$/i); if (c) cours[c[1]] = n.path;
+        var i = n.path.match(/^interactif\/td(\d+)\/index\.html$/i); if (i) pages[i[1]] = n.path;
         if (n.type !== 'blob' || n.path.indexOf('TD/') !== 0) return;
         var parts = n.path.split('/');
         if (parts.length < 3 || /\.gitkeep$/.test(n.path)) return;
@@ -124,7 +127,7 @@
         var files = tds[name], pre = 'TD/' + name + '/';
         var rd = files.filter(function (p) { return p.slice(pre.length).toLowerCase() === 'readme.md'; })[0];
         var metaP = rd ? fetch(enc(rd)).then(function (r) { return r.ok ? r.text() : ''; }).then(parseMeta).catch(function () { return {}; }) : Promise.resolve({});
-        return metaP.then(function (meta) { return /^non$/i.test(meta.accueil || '') ? null : buildCard(name, files, meta, interactif(name, cours)); });
+        return metaP.then(function (meta) { return /^non$/i.test(meta.accueil || '') ? null : buildCard(name, files, meta, interactif(name, cours, pages)); });
       })).then(function (cards) {
         // "accueil: non" dans le README.md d'un TD le retire de cette page, sans toucher à ses fichiers
         cards = cards.filter(Boolean);

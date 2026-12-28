@@ -5,6 +5,7 @@ date:     28/12/2026
 language: fr
 narrator: French Female
 mode:     Textbook
+link:     ../lia.css
 comment:  TD 1, BTS GPN : deux plans d'échantillonnage à comparer sous QGIS, avec un quiz à chaque étape et un mini-jeu.
 -->
 
