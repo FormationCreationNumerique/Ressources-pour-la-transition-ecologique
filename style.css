@@ -7,7 +7,7 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:.2em 0}h2{font-size
 nav{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
 nav a{color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:.92rem}nav a:hover{background:var(--acc2)}
 section{padding:22px 0}.mut{color:var(--mut)}a{color:var(--acc)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:.3em 0;font-size:1.05rem}.card p{margin:.4em 0;font-size:.93rem}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.filters span{font-size:.85rem;color:var(--mut);min-width:60px}
 button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 14px;border-radius:99px;cursor:pointer}
@@ -20,3 +20,12 @@ details{margin:.5em 0;font-size:.9rem}summary{cursor:pointer;color:var(--acc);fo
 
 [hidden]{display:none!important}.meta{font-size:.85rem;margin:.3em 0;color:var(--mut)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:.4em 0}.chip{background:var(--acc2);color:var(--acc);border-radius:99px;padding:1px 9px;font-size:.78rem;font-weight:600}
 .corrige{margin:.6em 0;padding-top:.5em;border-top:1px solid var(--line)}.corrige strong{overflow-wrap:anywhere}
+
+/* TD à faire en ligne */
+.bouton{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;padding:9px 18px;border-radius:99px}.bouton:hover{text-decoration:underline}
+.actions{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.card .actions{margin:.7em 0}
+.enligne{display:grid;grid-template-columns:2fr 3fr;padding:0;overflow:hidden}.enligne+.enligne{margin-top:14px}
+.enligne img{width:100%;height:100%;max-height:300px;object-fit:cover;transform:scale(1.06)}.enligne>div{position:relative;background:var(--card);padding:20px 24px;display:flex;flex-direction:column;justify-content:center}.enligne h3{font-size:1.3rem}
+@media(max-width:640px){.enligne{grid-template-columns:1fr}.enligne img{height:170px}.enligne>div{padding:16px}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--wip);outline-offset:2px}
+.grid.deux{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}

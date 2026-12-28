@@ -38,9 +38,16 @@
     });
   });
 
+  // Version interactive : le fichier interactif/td1/cours.md donne un bouton sur la fiche du TD 1
+  function interactif(name, cours) {
+    var n = (name.match(/^TD\s*(\d+)/i) || [])[1];
+    return n && cours[n] ? 'https://liascript.github.io/course/?' + location.origin + '/' + repo + '/' + enc(cours[n]) : '';
+  }
+
   function fail() {
     box.innerHTML = '';
-    box.appendChild(el('p', "Liste indisponible (limite de l'API GitHub ou aperçu local). Réessayez dans quelques minutes.", 'mut'));
+    var p = el('p', "Liste indisponible (limite de l'API GitHub ou aperçu local). Réessayez dans quelques minutes. ", 'mut');
+    var a = el('a', 'Voir les TD sur GitHub'); a.href = 'https://github.com/' + owner + '/' + repo + '/tree/main/TD'; p.appendChild(a); box.appendChild(p);
   }
 
   // Bouton « Demander le corrigé ». L'adresse n'est écrite en clair nulle part :
@@ -64,24 +71,28 @@
     return zone;
   }
 
-  function buildCard(name, files, meta) {
+  function buildCard(name, files, meta, lien) {
     var pre = 'TD/' + name + '/';
     var card = el('article', null, 'card');
     card.dataset.f = list(meta.filieres).join(' ');
     card.dataset.h = list(meta.themes).join(' ');
     var chips = el('div', null, 'chips');
     list(meta.filieres).concat(list(meta.themes)).forEach(function (k) { chips.appendChild(el('span', LABELS[k] || k, 'chip')); });
-    if (meta.duree) card.appendChild(el('span', (meta.statut ? meta.statut + ' · ' : '') + meta.duree, 'st'));
+    var num = (name.match(/^TD\s*\d+/i) || [''])[0];
+    var haut = [num, meta.statut, meta.duree].filter(Boolean).join(' · ');
+    if (haut) card.appendChild(el('span', haut, 'st'));
     card.appendChild(el('h3', meta.titre || name));
     if (chips.childNodes.length) card.appendChild(chips);
     if (meta.description) card.appendChild(el('p', meta.description));
     if (meta.epa3) card.appendChild(el('p', 'EPA3 : ' + meta.epa3, 'meta'));
     if (!meta.duree && !meta.epa3) card.appendChild(el('p', 'Fiche descriptive manquante : ajouter un README.md dans le dossier du TD.', 'meta'));
+    var actions = el('p', null, 'actions'); card.appendChild(actions);
+    if (lien) { var v = el('a', 'Version interactive', 'bouton'); v.href = lien; v.target = '_blank'; v.rel = 'noopener'; actions.appendChild(v); }
     var pdf = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.pdf$/i.test(f); })[0];
-    if (pdf) { var a = el('a', 'Consigne (PDF)', 'pdf'); a.href = enc(pdf); a.target = '_blank'; a.rel = 'noopener'; card.appendChild(a); }
+    if (pdf) { var a = el('a', 'Consigne (PDF)', 'pdf'); a.href = enc(pdf); a.target = '_blank'; a.rel = 'noopener'; actions.appendChild(a); }
     else card.appendChild(el('p', 'Consigne PDF non trouvée (nom attendu : 01.….pdf).', 'meta'));
     var docx = files.filter(function (p) { var f = p.slice(pre.length); return f.indexOf('/') < 0 && /^01\..*\.docx$/i.test(f); })[0];
-    if (docx) { var w = el('a', 'Consigne (Word)', 'pdf'); w.href = enc(docx); w.style.marginLeft = '12px'; card.appendChild(w); }
+    if (docx) { var w = el('a', 'Consigne (Word)', 'pdf'); w.href = enc(docx); actions.appendChild(w); }
     if (/^oui$/i.test(meta.corrige || '')) card.appendChild(corrige(meta.titre || name));
     var data = files.filter(function (p) { return /^jeux de donn[eé]es?\//i.test(p.slice(pre.length).normalize('NFC')); });
     if (data.length) {
@@ -98,8 +109,9 @@
   fetch('https://api.github.com/repos/' + owner + '/' + repo + '/git/trees/main?recursive=1')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (t) {
-      var tds = {};
+      var tds = {}, cours = {};
       t.tree.forEach(function (n) {
+        var c = n.path.match(/^interactif\/td(\d+)\/cours\.md$/i); if (c) cours[c[1]] = n.path;
         if (n.type !== 'blob' || n.path.indexOf('TD/') !== 0) return;
         var parts = n.path.split('/');
         if (parts.length < 3 || /\.gitkeep$/.test(n.path)) return;
@@ -112,8 +124,13 @@
         var files = tds[name], pre = 'TD/' + name + '/';
         var rd = files.filter(function (p) { return p.slice(pre.length).toLowerCase() === 'readme.md'; })[0];
         var metaP = rd ? fetch(enc(rd)).then(function (r) { return r.ok ? r.text() : ''; }).then(parseMeta).catch(function () { return {}; }) : Promise.resolve({});
-        return metaP.then(function (meta) { return buildCard(name, files, meta); });
+        return metaP.then(function (meta) { return /^non$/i.test(meta.accueil || '') ? null : buildCard(name, files, meta, interactif(name, cours)); });
       })).then(function (cards) {
+        // "accueil: non" dans le README.md d'un TD le retire de cette page, sans toucher à ses fichiers
+        cards = cards.filter(Boolean);
+        box.classList.toggle('deux', cards.length === 4); // 4 TD : deux lignes de deux
+        // Les filtres ne s'affichent qu'à partir de 5 TD
+        document.querySelectorAll('.filters').forEach(function (f) { f.hidden = cards.length < 5; });
         cards.forEach(function (c) { box.appendChild(c); });
         var none = el('p', 'Aucun TD ne correspond à ces filtres.', 'mut'); none.id = 'aucun'; none.hidden = true; box.appendChild(none);
         applyFilters();

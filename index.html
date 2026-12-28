@@ -3,15 +3,31 @@
 <title>Ressources pédagogiques – transitions et enseignement agricole</title><link rel="stylesheet" href="style.css"></head><body>
 <header><span class="tag">TD pour l'enseignement agricole</span>
 <h1>Ressources pédagogiques sur les transitions climatique et environnementale</h1>
-<p class="mut">Les travaux dirigés que je conçois pour l'enseignement agricole (BTS GPN, BTS ACS'Agri, Bac pro) : diagnostic agroenvironnemental, agropastoralisme, outils numériques et SIG.</p>
-<nav><a href="#td">Les TD</a><a href="#cadre">Cadre : plan EPA3</a><a href="#apropos">À propos</a></nav></header>
+<p class="mut">Les travaux dirigés que je conçois pour l'enseignement agricole (BTS GPN et BTS ACS'Agri) : diagnostic agroenvironnemental, agropastoralisme, outils numériques et SIG.</p>
+<nav><a href="#enligne">À faire en ligne</a><a href="#td">Les TD</a><a href="#cadre">Cadre : plan EPA3</a><a href="#apropos">À propos</a></nav></header>
 <main>
+<section id="enligne"><h2>À faire en ligne</h2>
+<p class="mut">Le TD s'ouvre dans le navigateur avec LiaScript, sans compte à créer. QGIS reste nécessaire pour les manipulations.</p>
+<!-- Pour ajouter un TD en ligne : copier le bloc, de <article> à </article>, puis changer le numéro du TD, l'image et les textes.
+     Le lien doit commencer par https://liascript.github.io/course/? : un lien direct vers cours.md n'affiche que du texte brut.
+     Sur la fiche du TD, le bouton « Version interactive » apparaît tout seul si le fichier s'appelle interactif/td3/cours.md (pour le TD 3). -->
+<article class="card enligne">
+	<img src="interactif/td1/images/zone-etude.jpg" alt="Photo aérienne des deux secteurs à étudier, près de Florac">
+	<div>
+		<span class="st">TD 1 · BTS GPN · 2 h</span>
+		<h3>Échantillonner la flore et la faune d'une prairie</h3>
+		<p>Deux plans d'échantillonnage à préparer sous QGIS, étape par étape. Une partie sur la faune : compter les criquets et les sauterelles. Huit questions pour s'entraîner, sans note, et un jeu : six quadrats à placer, au hasard ou par milieu.</p>
+		<p class="actions"><a class="bouton" target="_blank" rel="noopener" href="https://liascript.github.io/course/?https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/interactif/td1/cours.md">Commencer le TD</a>
+		<a target="_blank" rel="noopener" href="interactif/td1/jeu-quadrats.html">Ouvrir seulement le jeu</a></p>
+	</div>
+</article>
+</section>
 <section id="td"><h2>Travaux dirigés</h2>
-<p class="mut">Chaque fiche donne accès à la consigne et aux données. Une erreur, une question de zootechnie ou d'agronomie ? Vos corrections sont bienvenues.</p>
-<div class="filters" data-k="f"><span>Filière</span><button data-v="all" aria-pressed="true">Toutes</button><button data-v="gpn" aria-pressed="false">BTS GPN</button><button data-v="acs" aria-pressed="false">BTS ACS'Agri</button><button data-v="bac" aria-pressed="false">Bac pro</button></div>
-<div class="filters" data-k="h"><span>Thème</span><button data-v="all" aria-pressed="true">Tous</button><button data-v="agro" aria-pressed="false">Agropastoralisme</button><button data-v="clim" aria-pressed="false">Transitions climatiques</button><button data-v="sig" aria-pressed="false">SIG et numérique</button></div>
+<p class="mut">Chaque fiche donne accès à la consigne, aux données et, quand elle existe, à la version interactive. Une erreur, une question de zootechnie ou d'agronomie ? Vos corrections sont bienvenues.</p>
+<div class="filters" hidden data-k="f"><span>Filière</span><button data-v="all" aria-pressed="true">Toutes</button><button data-v="gpn" aria-pressed="false">BTS GPN</button><button data-v="acs" aria-pressed="false">BTS ACS'Agri</button><button data-v="bac" aria-pressed="false">Bac pro</button></div>
+<div class="filters" hidden data-k="h"><span>Thème</span><button data-v="all" aria-pressed="true">Tous</button><button data-v="agro" aria-pressed="false">Agropastoralisme</button><button data-v="clim" aria-pressed="false">Transitions climatiques</button><button data-v="sig" aria-pressed="false">SIG et numérique</button></div>
 <div id="catalogue" class="grid"><p class="mut">Chargement…</p></div>
-<p class="note"><strong>Données simulées dans les TD 1 à 5.</strong> Les communes portent leur vrai nom et leurs vraies limites, mais les indices, exploitations, relevés et captages sont inventés pour l'exercice : une commune classée « très élevée » ne l'est pas dans la réalité. Le TD 6 part de références publiées, citées dans la consigne ; sa sécheresse est une hypothèse de travail. Le TD 7 utilise de vraies parcelles du RPG.</p></section>
+<p class="note"><strong>Données simulées dans les TD 2 et 4.</strong> Dans le TD 2, le troupeau et ses chiffres sont inventés. Dans le TD 4, les communes portent leur vrai nom et leurs vraies limites, mais les indices, exploitations, relevés et captages sont inventés pour l'exercice : une commune classée « très élevée » ne l'est pas dans la réalité. Le TD 1 utilise de vraies parcelles du RPG. Le TD 3 part de références publiées, citées dans la consigne ; sa sécheresse est une hypothèse de travail.</p></section>
 <section id="cadre">
 	<h2>Cadre : le plan « Enseigner à produire autrement 3 »</h2>
 	<p>Instruction technique DGER/SDRICI/2026-632 du 20/10/2026 : plan 2026-2030, volet « compétences » de la 6<sup>e</sup> mission de l'enseignement agricole.</p>
@@ -22,6 +38,7 @@
 	</div>
 </section>
 <section id="apropos"><h2>À propos</h2>
-<p>Enseignant TIM en lycée agricole : <em>Frédéric MIRMAN</em>. Me retrouver sur <a href="https://www.linkedin.com/in/fr%C3%A9d%C3%A9ric-m-8548a6418/">LinkedIn</a> ou voir <a href="https://github.com/FormationCreationNumerique/Ressources-pour-la-transition-ecologique">le dépôt des TD sur GitHub</a>. Contenus sous licence <em>CC BY-SA 4.0 (vous pouvez réutiliser et adapter en me citant, à condition de partager vos versions sous la même licence)</em>. Les données du RPG, les limites des communes et les références citées gardent leur propre licence.</p>
-<footer>Mise à jour : <em>2026-12-22</em></footer>
+<p>Enseignant TIM en lycée agricole : <em>Frédéric MIRMAN</em>. Me retrouver sur <a href="https://www.linkedin.com/in/fr%C3%A9d%C3%A9ric-m-8548a6418/">LinkedIn</a> ou voir <a href="https://github.com/FormationCreationNumerique/Ressources-pour-la-transition-ecologique">le dépôt des TD sur GitHub</a>. Contenus sous licence <em>CC BY-SA 4.0 (vous pouvez réutiliser et adapter en me citant, à condition de partager vos versions sous la même licence)</em>. Les données du RPG, les limites des communes et les références citées gardent leur propre licence.</p></section>
+</main>
+<footer>Mise à jour : <em>2026-12-28</em></footer>
 <script src="catalogue.js"></script></body></html>

@@ -1,18 +1,18 @@
 <!--
 author:   Frédéric Mirman
-version:  1.0
-date:     26/12/2026
+version:  1.1
+date:     28/12/2026
 language: fr
 narrator: French Female
 mode:     Textbook
-comment:  TD 7, BTS GPN : deux plans d'échantillonnage à comparer sous QGIS, avec un quiz à chaque étape et un mini-jeu.
+comment:  TD 1, BTS GPN : deux plans d'échantillonnage à comparer sous QGIS, avec un quiz à chaque étape et un mini-jeu.
 -->
 
-# TD 7 : où poser ses quadrats ?
+# TD 1 : échantillonner la flore et la faune d'une prairie
 
 *BTS GPN, expertise naturaliste. Une séance de 2 h. Conception : Frédéric Mirman.*
 
-Près de Florac, deux secteurs de prairie et de parcours couvrent un peu moins d'un hectare. Votre équipe doit y décrire la végétation avec des quadrats de 1 m². Avant de partir, il faut savoir où les poser, et combien on peut en faire dans le temps disponible.
+Près de Florac, deux secteurs de prairie et de parcours couvrent un peu moins d'un hectare. Votre équipe doit y décrire la végétation avec des quadrats de 1 m², puis préparer un comptage de criquets et de sauterelles. Avant de partir, il faut savoir où poser ces quadrats, et combien on peut en faire dans le temps disponible.
 
 **Votre mission.** Préparer deux plans d'échantillonnage, en choisir un et justifier ce choix.
 
@@ -22,11 +22,11 @@ Près de Florac, deux secteurs de prairie et de parcours couvrent un peu moins d
 
 **Les fichiers**
 
-- [parcelles_rpg.geojson](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%207%20-%20Preparer%20un%20echantillonnage%20botanique/Jeux%20de%20donnees/parcelles_rpg.geojson) : les parcelles d'origine
-- [parcelles_etude.geojson](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%207%20-%20Preparer%20un%20echantillonnage%20botanique/Jeux%20de%20donnees/parcelles_etude.geojson) : les secteurs déjà découpés, pour démarrer à l'étape 2
-- [La consigne en PDF](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%207%20-%20Preparer%20un%20echantillonnage%20botanique/01.consignes%20-%20TD%207%20-%20Preparer%20un%20echantillonnage%20botanique.pdf), à imprimer
+- [parcelles_rpg.geojson](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie/Jeux%20de%20donnees/parcelles_rpg.geojson) : les parcelles d'origine
+- [parcelles_etude.geojson](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie/Jeux%20de%20donnees/parcelles_etude.geojson) : les secteurs déjà découpés, pour démarrer à l'étape 2
+- [La consigne en PDF](https://formationcreationnumerique.github.io/Ressources-pour-la-transition-ecologique/TD/TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie/01.consignes%20-%20TD%201%20-%20Echantillonner%20la%20flore%20et%20la%20faune%20d%20une%20prairie.pdf), à imprimer
 
-Les six questions servent à vous entraîner. Elles ne sont pas notées.
+Les huit questions servent à vous entraîner. Elles ne sont pas notées.
 
 ## Étape 1 : isoler les deux secteurs
 
@@ -217,6 +217,54 @@ Le secteur humide couvre un tiers d'une prairie. Vous avez 12 quadrats à répar
 
 **4.** En dix lignes, justifiez votre choix. Dites aussi ce que votre plan risque de manquer.
 
+## Et pour la faune ?
+
+*20 minutes, en prolongement de la séance*
+
+Une plante ne bouge pas, un animal si. Vos deux plans restent utiles pour choisir où aller, mais la façon d'observer change. On prend ici l'exemple des orthoptères : les criquets, les sauterelles et les grillons. Ils sont sensibles à la hauteur et à la densité de l'herbe, donc à la fauche et au pâturage.
+
+- **Transect en bande.** On avance lentement et on compte dans une bande, par exemple 10 m sur 1 m.
+- **Cage (biocénomètre).** On la pose sur l'herbe et on compte ce qu'elle contient. La surface est connue, on obtient une densité.
+- **Filet fauchoir.** On le passe dans l'herbe pour trouver les espèces. Il ne donne pas de densité.
+
+**1.** Dans QGIS, choisissez trois carrés de `carres_25m` comme points de départ de trois bandes de 10 m sur 1 m. Avec l'outil Mesurer, vérifiez que chaque bande tient dans un seul secteur.
+
+**2.** Notez dans quelles conditions vous compterez : la saison (la plupart des adultes se voient de mi-juillet à mi-septembre), l'heure et la météo (en journée, par temps chaud, sans pluie et avec peu de vent).
+
+**3.** Pour comparer les deux secteurs, que devez-vous garder identique d'un comptage à l'autre ?
+
+On relâche les insectes sur place. Certaines espèces sont protégées : les capturer demande une autorisation.
+
+---
+
+**Question 6**
+
+Sur une bande de 10 m sur 1 m, vous comptez 30 criquets. Combien cela fait-il par m² ?
+
+[[3]]
+[[?]] Calculez d'abord la surface de la bande.
+****
+
+La bande mesure 10 m². 30 ÷ 10 = 3 criquets par m².
+
+****
+
+---
+
+**Question 7**
+
+Le lendemain, sous la pluie, vous n'en comptez que 4 au même endroit. Que pouvez-vous en conclure ?
+
+- [( )] La population a baissé
+- [( )] Les criquets ont quitté la prairie
+- [(X)] Rien sur la population : les conditions ne sont plus les mêmes
+- [[?]] Un animal non vu n'est pas forcément absent.
+****
+
+Sous la pluie, les criquets bougent peu et on les voit moins. Pour comparer, il faut la même saison, la même météo et la même méthode.
+
+****
+
 ## Avant d'aller sur le terrain
 
 Créez une couche de points `releves` en EPSG:2154, avec les champs `numero`, `date`, `observateur`, `espece`, `recouvrement` et `remarque`. Le projet peut ensuite être préparé pour QField. Prévoyez une fiche papier.
@@ -225,7 +273,7 @@ Demandez l'accord du propriétaire ou de l'exploitant avant d'entrer sur une par
 
 ---
 
-**Question 6**
+**Question 8**
 
 Vous trouvez une espèce protégée. Que montrez-vous sur une carte partagée ?
 
@@ -234,7 +282,7 @@ Vous trouvez une espèce protégée. Que montrez-vous sur une carte partagée ?
 - [(X)] Seulement la commune
 ****
 
-Une position précise peut attirer des curieux : la plante risque d'être cueillie ou piétinée. Donnez la position exacte à votre enseignant, pas au public.
+Une position précise peut attirer des curieux : la plante risque d'être cueillie, l'animal d'être dérangé. Donnez la position exacte à votre enseignant, pas au public.
 
 ****
 

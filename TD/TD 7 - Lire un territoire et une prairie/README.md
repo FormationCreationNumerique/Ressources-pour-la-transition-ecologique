@@ -1,5 +1,6 @@
 ---
 titre: Lire un territoire et une prairie
+accueil: non
 statut: Fiche de cadrage
 duree: 2 × 2 h
 filieres: bac

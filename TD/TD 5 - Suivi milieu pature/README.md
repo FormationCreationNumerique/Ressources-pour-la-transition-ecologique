@@ -1,5 +1,6 @@
 ---
 titre: Suivi d'un milieu pâturé
+accueil: non
 statut: Fiche de cadrage
 duree: 3 h
 filieres: gpn

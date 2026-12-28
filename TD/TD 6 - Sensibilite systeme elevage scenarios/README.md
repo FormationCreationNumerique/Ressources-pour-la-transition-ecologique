@@ -1,5 +1,6 @@
 ---
 titre: Sensibilité d'un système d'élevage et scénarios de reconception
+accueil: non
 statut: Fiche de cadrage
 duree: 3 h
 filieres: acs
