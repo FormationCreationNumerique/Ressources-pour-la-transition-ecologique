@@ -5,7 +5,7 @@ filieres: acs, gpn
 themes: agro, clim, sig
 epa3: axe 1
 corrige: oui
-description: 600 brebis, 320 ha de parcours et du foin qui manque. Carte du causse Méjean sous QGIS, bilan fourrager au tableur, choix défendu à l'oral. Pas encore relu par un zootechnicien.
+description: 600 brebis, 320 ha de parcours et du foin qui manque. Bilan fourrager pas à pas au tableur, graphique, choix défendu à l'oral. En option, une carte du causse Méjean sous QGIS. Pas encore relu par un zootechnicien.
 ---
 # TD 2 - Une ferme des Causses face à un été sec
 
