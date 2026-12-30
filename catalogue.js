@@ -77,7 +77,8 @@
   // Ils doivent être à la racine du dossier du TD : un PDF rangé dans un sous-dossier n'est pas affiché.
   var PDFS = [
     { lien: 'Cours (PDF)', debut: /^(00\.|\d+ - cours)/i },
-    { lien: 'Consigne (PDF)', debut: /^(01\.|\d+ - td)/i, attendu: '01.….pdf ou 2 - TD ….pdf' }
+    { lien: 'Consigne (PDF)', debut: /^(01\.|\d+ - td)/i, attendu: '01.….pdf ou 2 - TD ….pdf' },
+    { lien: 'Fiche pour les collègues (PDF)', debut: /^04\./ }
   ];
 
   function buildCard(name, files, meta, lien) {
