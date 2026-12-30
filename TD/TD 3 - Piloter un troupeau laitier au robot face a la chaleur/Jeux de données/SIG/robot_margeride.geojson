@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "name": "robot_margeride", "features": [{"type": "Feature", "properties": {"nom": "Robot de traite"}, "geometry": {"type": "Point", "coordinates": [3.4283366, 44.7511851]}}]}
